@@ -1,0 +1,747 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 750px;
+    animation: slideUp 0.5s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.form-wrapper {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.form-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.form-header h1 {
+    color: #333;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.form-header h1 i {
+    color: #667eea;
+    margin-right: 10px;
+}
+
+.form-header p {
+    color: #666;
+    font-size: 14px;
+}
+
+/* Toast Container */
+.toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 400px;
+    width: 100%;
+}
+
+.toast {
+    padding: 15px 20px;
+    border-radius: 10px;
+    color: white;
+    font-weight: 500;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    animation: slideInRight 0.5s ease-out;
+    backdrop-filter: blur(10px);
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.toast-success {
+    background: linear-gradient(135deg, #00b894, #00a884);
+}
+
+.toast-error {
+    background: linear-gradient(135deg, #e17055, #d63031);
+}
+
+.toast i {
+    font-size: 20px;
+}
+
+/* Form Groups */
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 6px;
+    font-size: 14px;
+}
+
+.form-group label i {
+    color: #667eea;
+    width: 20px;
+}
+
+.required {
+    color: #e17055;
+    margin-left: 2px;
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.input-wrapper input,
+.input-wrapper select,
+.input-wrapper textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    background: #fafafa;
+    font-family: inherit;
+}
+
+.input-wrapper input:focus,
+.input-wrapper select:focus,
+.input-wrapper textarea:focus {
+    outline: none;
+    border-color: #667eea;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+}
+
+.input-wrapper input.success {
+    border-color: #00b894;
+    background: #f0faf8;
+}
+
+.input-wrapper input.error {
+    border-color: #e17055;
+    background: #fef5f5;
+}
+
+.input-wrapper select.success {
+    border-color: #00b894;
+    background: #f0faf8;
+}
+
+.input-wrapper select.error {
+    border-color: #e17055;
+    background: #fef5f5;
+}
+
+.input-wrapper textarea.success {
+    border-color: #00b894;
+    background: #f0faf8;
+}
+
+.input-wrapper textarea.error {
+    border-color: #e17055;
+    background: #fef5f5;
+}
+
+.input-wrapper textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* Icons in input */
+.success-icon,
+.error-icon {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: none;
+    font-size: 18px;
+}
+
+.success-icon {
+    color: #00b894;
+}
+
+.error-icon {
+    color: #e17055;
+}
+
+.input-wrapper input.success ~ .success-icon,
+.input-wrapper select.success ~ .success-icon,
+.input-wrapper textarea.success ~ .success-icon {
+    display: block;
+}
+
+.input-wrapper input.error ~ .error-icon,
+.input-wrapper select.error ~ .error-icon,
+.input-wrapper textarea.error ~ .error-icon {
+    display: block;
+}
+
+/* Password toggle */
+.toggle-password {
+    position: absolute;
+    right: 45px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #999;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 0;
+}
+
+.toggle-password:hover {
+    color: #667eea;
+}
+
+/* ===== DATE INPUT WITH CALENDAR - FIXED ===== */
+.date-input-wrapper {
+    position: relative;
+}
+
+.date-input-wrapper input[type="date"] {
+    width: 100%;
+    padding: 12px 15px;
+    padding-right: 50px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    background: #fafafa;
+    font-family: inherit;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+/* Hide default calendar icon - NO orange circle */
+.date-input-wrapper input[type="date"]::-webkit-calendar-picker-indicator {
+    opacity: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    z-index: 2;
+    background: transparent;
+    color: transparent;
+}
+
+.date-input-wrapper input[type="date"]::-moz-calendar-picker-indicator {
+    opacity: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.date-input-wrapper input[type="date"]::-ms-calendar-picker-indicator {
+    opacity: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.date-input-wrapper input[type="date"]:focus {
+    outline: none;
+    border-color: #667eea;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+}
+
+.date-input-wrapper input[type="date"].success {
+    border-color: #00b894;
+    background: #f0faf8;
+}
+
+.date-input-wrapper input[type="date"].error {
+    border-color: #e17055;
+    background: #fef5f5;
+}
+
+/* Clean calendar toggle button - NO orange circle or border */
+.calendar-toggle {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #667eea;
+    cursor: pointer;
+    font-size: 18px;
+    padding: 0;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0;
+    z-index: 1;
+    transition: all 0.2s ease;
+    outline: none;
+    box-shadow: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.calendar-toggle:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+.calendar-toggle:hover {
+    color: #764ba2;
+    transform: translateY(-50%) scale(1.1);
+}
+
+.calendar-toggle:active {
+    transform: translateY(-50%) scale(0.95);
+}
+
+.calendar-toggle::-moz-focus-inner {
+    border: 0;
+}
+
+/* Success/error icons for date */
+.date-input-wrapper .success-icon,
+.date-input-wrapper .error-icon {
+    right: 50px;
+}
+
+/* ===== COMBOBOX STYLES ===== */
+.combobox-wrapper {
+    position: relative;
+}
+
+.combobox-container {
+    position: relative;
+    width: 100%;
+}
+
+.combobox-input {
+    width: 100%;
+    padding: 12px 45px 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 14px;
+    background: #fafafa;
+    transition: all 0.3s ease;
+    font-family: inherit;
+    cursor: text;
+}
+
+.combobox-input:focus {
+    outline: none;
+    border-color: #667eea;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+}
+
+.combobox-input.success {
+    border-color: #00b894;
+    background: #f0faf8;
+}
+
+.combobox-input.error {
+    border-color: #e17055;
+    background: #fef5f5;
+}
+
+.combobox-toggle {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #999;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 0;
+    transition: transform 0.3s ease;
+}
+
+.combobox-toggle:hover {
+    color: #667eea;
+}
+
+.combobox-toggle.open {
+    transform: translateY(-50%) rotate(180deg);
+}
+
+.combobox-dropdown {
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 0;
+    right: 0;
+    background: white;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    max-height: 300px;
+    overflow: hidden;
+    display: none;
+    z-index: 1000;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+}
+
+.combobox-dropdown.open {
+    display: block;
+    animation: dropdownOpen 0.2s ease-out;
+}
+
+@keyframes dropdownOpen {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.combobox-search {
+    position: sticky;
+    top: 0;
+    background: white;
+    padding: 10px 15px;
+    border-bottom: 1px solid #f0f0f0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.combobox-search i {
+    color: #999;
+}
+
+.combobox-search-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    padding: 5px 0;
+    background: transparent;
+}
+
+.combobox-search-input:focus {
+    border: none;
+    outline: none;
+}
+
+.combobox-options {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 240px;
+    overflow-y: auto;
+}
+
+.combobox-options li {
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s ease;
+    border-bottom: 1px solid #f8f8f8;
+}
+
+.combobox-options li:hover {
+    background: #f0f3ff;
+    color: #667eea;
+}
+
+.combobox-options li.active {
+    background: #667eea;
+    color: white;
+}
+
+.combobox-options li.highlighted {
+    background: #e8edff;
+}
+
+.combobox-options li .highlight {
+    font-weight: 700;
+    color: #667eea;
+}
+
+.combobox-options li:last-child {
+    border-bottom: none;
+}
+
+.combobox-options .no-results {
+    padding: 20px;
+    text-align: center;
+    color: #999;
+    font-style: italic;
+}
+
+/* Error messages */
+.error-message {
+    display: block;
+    color: #e17055;
+    font-size: 12px;
+    margin-top: 4px;
+    min-height: 18px;
+}
+
+.helper-text {
+    display: block;
+    color: #999;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+/* File Upload */
+.file-upload-wrapper {
+    position: relative;
+}
+
+.file-upload-area {
+    border: 2px dashed #e0e0e0;
+    border-radius: 10px;
+    padding: 30px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: #fafafa;
+    position: relative;
+}
+
+.file-upload-area:hover {
+    border-color: #667eea;
+    background: #f5f7ff;
+}
+
+.file-upload-area.dragover {
+    border-color: #667eea;
+    background: #f0f3ff;
+}
+
+.file-upload-area i {
+    font-size: 40px;
+    color: #667eea;
+    margin-bottom: 10px;
+}
+
+.file-upload-area p {
+    color: #666;
+    font-size: 14px;
+}
+
+.file-upload-area .browse-link {
+    color: #667eea;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.file-upload-area .file-types {
+    display: block;
+    color: #999;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.file-upload-area input[type="file"] {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.file-preview {
+    margin-top: 15px;
+    position: relative;
+    display: inline-block;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid #e0e0e0;
+}
+
+.file-preview img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+}
+
+.remove-file {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: #e17055;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    cursor: pointer;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s;
+}
+
+.remove-file:hover {
+    transform: scale(1.1);
+}
+
+/* Form Actions */
+.form-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.submit-btn,
+.reset-btn {
+    padding: 14px 30px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    flex: 1;
+}
+
+.submit-btn {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+}
+
+.submit-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+}
+
+.submit-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.reset-btn {
+    background: #f0f0f0;
+    color: #666;
+}
+
+.reset-btn:hover {
+    background: #e0e0e0;
+}
+
+/* Scrollbar styling */
+.combobox-options::-webkit-scrollbar {
+    width: 6px;
+}
+
+.combobox-options::-webkit-scrollbar-track {
+    background: #f0f0f0;
+    border-radius: 3px;
+}
+
+.combobox-options::-webkit-scrollbar-thumb {
+    background: #667eea;
+    border-radius: 3px;
+}
+
+.combobox-options::-webkit-scrollbar-thumb:hover {
+    background: #5a6fd6;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .form-wrapper {
+        padding: 20px;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+    }
+    
+    .form-header h1 {
+        font-size: 24px;
+    }
+    
+    .toast-container {
+        max-width: 90%;
+        right: 10px;
+    }
+
+    .combobox-dropdown {
+        max-height: 250px;
+    }
+
+    .combobox-options {
+        max-height: 190px;
+    }
+
+    .calendar-toggle {
+        font-size: 16px;
+        right: 12px;
+    }
+    
+    .date-input-wrapper .success-icon,
+    .date-input-wrapper .error-icon {
+        right: 45px;
+    }
+}
